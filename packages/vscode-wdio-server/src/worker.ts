@@ -183,6 +183,7 @@ export class WdioExtensionWorker extends TypedEventEmitter<WdioExtensionWorkerEv
                     on: (fn) => ws.on('message', fn),
                     serialize: v8.serialize,
                     deserialize: (v) => v8.deserialize(Buffer.from(v) as any),
+                    timeout: -1, // <-- Add this to disable the default 60s RPC timeout for long-running tests/debugging
                 })
                 this._workerConnected = true
 
